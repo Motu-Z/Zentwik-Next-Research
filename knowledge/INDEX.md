@@ -49,6 +49,10 @@
 - [场景与仲裁](domain/scenes-arbitration.md) — 触发/优先级/确定性仲裁/退出恢复 · P
 - [状态账本与所有权](domain/state-ownership.md) — 前值/目标/实际/所有权/恢复资格 · P
 
+## UI 参考
+
+- [FlClash Dashboard 布局机制](ui/flclash-dashboard.md) — 自由组件布局只存在于窄屏且仅"顺序 + 增删"，宽屏为手写固定栅格；当前 Flutter 客户端目标的直接参考 · V（源码核对）
+
 ## 按任务检索
 
 | 任务 | 先读 |

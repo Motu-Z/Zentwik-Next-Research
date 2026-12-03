@@ -1,6 +1,6 @@
 # ADR-002：桌面 UI 技术
 
-- 状态：Accepted（暂定）
+- 状态：**Superseded（2026-12-03）** — 桌面 UI 目标已改为 FlClash 式 Flutter 客户端；主干当前为 WinForms 过渡实现。本 ADR 的 WPF 权衡仅作历史参考，现行路线见根 `README.md`「当前路线」。
 - 日期：2026-11-25
 - 相关：`research/04-tech-stack-evaluation.md`、`research/03-ui-ipc-deployment.md`
 

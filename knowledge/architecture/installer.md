@@ -1,6 +1,6 @@
 # 安装器：选型、结构与实测
 
-产品脚本：`scripts/installer/zentwik-next.iss` + `scripts/build-installer.ps1`。本文记录为什么这么做，以及验证过什么。
+产品脚本：`scripts/installer/zentwik.iss` + `scripts/build-installer.ps1`。本文记录为什么这么做，以及验证过什么。
 
 ## 1. 选型：Inno Setup 6，不是 WiX
 
@@ -22,7 +22,7 @@
 
 ```
 scripts/build-installer.ps1     发布 Agent + CLI 到 pkg\，读版本号，调 ISCC
-scripts/installer/zentwik-next.iss
+scripts/installer/zentwik.iss
 scripts/installer/ChineseSimplified.isl   Inno 官方语言目录不含简中，需随脚本带
 ```
 

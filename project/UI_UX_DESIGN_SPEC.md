@@ -1,6 +1,6 @@
 # Zentwik Next · UI / UX 设计规范与信息架构（定稿草案）
 
-- **状态**：已确认（Round 1–7 协同设计收口）
+- **状态**：**已作废（2026-12-03）**，仅作历史演进参考 — 原定 WPF 视觉基线，`Zentwik.UI` 已退出主干；现行 UI 目标为 FlClash 式 Flutter 客户端，见根 `README.md`「当前路线」。信息架构与交互结论仍可参考，视觉与控件方案不可直接移植。
 - **日期**：2026-11-26
 - **适用范围**：`Zentwik.UI`（.NET 10 / WPF）、后续 `Zentwik Setup` / `Zentwik Maintenance` 共享视觉基线
 - **关联文档**：`ADR-002-desktop-ui.md`、`ADR-003-process-model.md`、`ADR-005-plans-and-ownership.md`、`PRODUCT_MIGRATION_AND_ROADMAP.md`、`INSTALLATION_DEPLOYMENT_MAINTENANCE.md`

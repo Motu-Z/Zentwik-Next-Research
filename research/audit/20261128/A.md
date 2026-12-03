@@ -3,7 +3,7 @@
 - **旧项目基准**：`Motu-Z/Zentwik@main` (`727462601911609e6dacbe3cb8f144246829087a`)
 - **新项目对照**：`Motu-Z/Zentwik@feat/gui-protocol` (`100e9c0f4f9e7f9b160f8b0bed9ea99afdf20922`)
 - **研究文档基准**：`Motu-Z/Zentwik-Next-Research@main` (`7680e5109ed010e4681180393ff85fb2ce412554`)
-- **判定纪律**：只读静态源码审计；区分 `observed` / `derived` / `unknown`；WinForms 裸控件为当前最新口径，`AI_UI_DESIGN_GUIDANCE.md` / `UI_UX_DESIGN_SPEC.md` / `prototypes/` 标为 `Deprecated，仅记差异`。
+- **判定纪律**：只读静态源码审计；区分 `observed` / `derived` / `unknown`。**2026-12-03 更正**：原文"WinForms 裸控件为当前最新口径、设计稿标 Deprecated"已失效——`feat/gui-protocol` 分支删除，主干 `next @ f30b8e9` 收拢为唯一开发线，UI 目标改为 FlClash 式 Flutter 客户端（见根 `README.md`「当前路线」）。本分片的旧/新对照仍有效，仅"最新口径"一句作废。
 
 ## 1. 闭合计数汇总
 

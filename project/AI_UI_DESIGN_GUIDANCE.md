@@ -1,6 +1,6 @@
 # AI 界面设计与视觉评审指导
 
-- **状态**：项目级 AI 工作指导
+- **状态**：**有效（2026-12-03 复核）** — 与当前 Flutter 客户端目标方向一致。此前被 `PROJECT-STATE-MASTER-20261129` 判为"已作废"，该判定随 WinForms 口径一并失效。本文件只给设计判断方法，不含 Flutter 版本、工程结构与组件库选型。
 - **适用范围**：Zentwik Flutter 桌面前端的界面设计、实现、调整与评审
 - **参考来源**：[edisonmbli/refactoring-ui-skill](https://github.com/edisonmbli/refactoring-ui-skill)
 - **性质**：对外部设计方法的轻量转述与项目适配，不是新的产品 UI 规范或视觉设计系统

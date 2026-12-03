@@ -7,6 +7,23 @@
 - **真机环境**：AMD Ryzen 9 9955HX，Family `1Ah` Model `44`（`0x2C`，Fire Range，Zen 5），SMU `0x04621A00`，16C/32T
 - **审计纪律**：严格只读，不改产品代码、不跑构建、不替用户裁决；每条附 `文件:行` / commit SHA 或 `[未找到]` + `observed` / `derived` / `unknown`。
 
+> **本文定性：历史快照。** 成稿于 2026-11-29 02:50，锚定 `feat/gui-protocol @ eae2b31`。产品线此后继续前进（`3430e1f`…`033f7a8`），并于 2026-12-03 收拢为单一主干 `next @ f30b8e9`（`LICENSE` 为 GPL-3.0，桌面端为 WinForms，227 例测试）。下文"当前状态""缺口"仅代表当时基线，**不得当作现行事实**；现行路线见根 `README.md` 的「当前路线」。
+
+## 〇、截至整合前勘误（2026-12-03 补）
+
+下列 6 项在本文成稿时被记为缺口、待核或口径偏差，现已闭合。原文保留不动，仅在此更正，避免接手者按旧缺口重复开工：
+
+| # | 本文原结论 | 实际状态 | 证据（`next @ f30b8e9`） |
+|---:|---|---|---|
+| 1 | 电源页 `power.scheme.activate` "待核/缺" | 已实现：协议常量 + 桌面按钮 | `src/Zentwik.Contracts/Protocol.cs:58`、`src/Zentwik.Desktop/MainForm.cs:1300`（`6093d25`） |
+| 2 | 场景页触发下拉漏 `ProcessExited` | 已补齐 | `src/Zentwik.Desktop/ViewModels/MainViewModel.cs:211`（`61d5e6e`） |
+| 3 | 监控页缺封装温度/功耗显示 | 已显示实时温度与封装功耗，历史表含 temp/power 列 | `src/Zentwik.Desktop/MainForm.cs:61,1450-1451`（`3430e1f`） |
+| 4 | 进程调度缺 `EcoQoS` | 已实现读取；`RealTime` 属"不拦截、不提供下拉"的既定取舍，不是缺口 | `src/Zentwik.Platform/Windows/AffinityScheduler.cs:146,426`、`ProcessPriorityTokens.cs:23` |
+| 5 | 交接文档称"当前 160 例测试" | 实际 227 例 | `README.md`（`next`）；本文第三部分的验证分级结论不受影响 |
+| 6 | 交接文档称 `PlanCoordinator.cs` "约 1900 行" | 实际 3904 行（`eae2b31` 时为 3558 行） | `src/Zentwik.Core/Plans/PlanCoordinator.cs` |
+
+> 仍未闭合、仍按下文处理：日志页缺级别过滤/导出、设置页未暴露采样间隔（`MainViewModel` 采样间隔硬编码 500 ms）、掩码库 CRUD 缺失。这三项在 `next @ f30b8e9` 上确实仍不存在。
+
 ---
 
 ## 一、架构不变量合规矩阵
@@ -153,11 +170,11 @@
    5. `research/handoffs/PROJECT-STATE-MASTER-20261129.md`（本总账）— 全局三向一致性与七页功能状态基准。
 2. **参考（设计稿 / 历史决策，标注仅参考，不作为当前施工红线）**
    - `decisions/ADR-001..008`（架构背景与权衡，其中 `ADR-001/002/006/008` 部分条款已被新现实或 WinForms 口径覆盖，仅作决策脉络参考）。
-   - `research/UI-IA-RECONCILIATION-20261128.md` & `project/UI_UX_DESIGN_SPEC.md` & `prototypes/*.html`（WPF/Bento/两级选择器/折线图交互设计，**仅作后续正式 UI 演进参考，当前 WinForms 毛坯阶段不得强套**）。
+   - `research/UI-IA-RECONCILIATION-20261128.md` & `project/UI_UX_DESIGN_SPEC.md` & `prototypes/*.html`（WPF/Bento/两级选择器/折线图交互设计，**仅作 UI 演进参考，过渡期不得强套**）。
    - `research/handoffs/LEGACY-NONSCENE-DESIGN-ANALYSIS-20261128.md` & `research/handoffs/d50e39e` 场景设计分析（旧版设计亮点参考）。
 3. **已作废 / 被覆盖（路径 + 作废原因）**
-   - `project/AI_UI_DESIGN_GUIDANCE.md` — **已作废**：Flutter 技术路线已彻底删除，当前为 WinForms。
-   - `project/UI_UX_DESIGN_SPEC.md`（作为当前施工规范的约束效力） — **已作废（降格为参考）**：当前明确采用 WinForms 裸控件毛坯，不做主题/强调色/自绘/动画。
+   - `project/AI_UI_DESIGN_GUIDANCE.md` — ~~已作废~~ **恢复有效（2026-12-03）**：Flutter 是当前 UI 目标方向，本条原判定随 WinForms 口径一并失效。
+   - `project/UI_UX_DESIGN_SPEC.md`（作为当前施工规范的约束效力） — **已作废（降格为参考）**：原定 WPF 视觉基线，`Zentwik.UI` 已退出主干；现行目标为 FlClash 式 Flutter 客户端。
    - `research/handoffs/LEGACY-VS-NEXT-AUDIT-20261128.md`（局部初版判定） — **部分被覆盖**：FMax 偏移误判、100e9c0 硬编码计数、1359 文案以及 `process.apply`/`0x07`/CS/D-02/D-15/SCM `1066` 均已在后续提交（`2d9351d`..`eae2b31`）修复或补齐，以本总账为准。
 
 - **第五部分计数闭合**：必读 **5** 组（6 个文件）、参考 **3** 组、已作废/被覆盖 **3** 项。
