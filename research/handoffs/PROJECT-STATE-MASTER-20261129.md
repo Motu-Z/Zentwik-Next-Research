@@ -19,7 +19,7 @@
 | 2 | 场景页触发下拉漏 `ProcessExited` | 已补齐 | `src/Zentwik.Desktop/ViewModels/MainViewModel.cs:211`（`61d5e6e`） |
 | 3 | 监控页缺封装温度/功耗显示 | 已显示实时温度与封装功耗，历史表含 temp/power 列 | `src/Zentwik.Desktop/MainForm.cs:61,1450-1451`（`3430e1f`） |
 | 4 | 进程调度缺 `EcoQoS` | 已实现读取；`RealTime` 属"不拦截、不提供下拉"的既定取舍，不是缺口 | `src/Zentwik.Platform/Windows/AffinityScheduler.cs:146,426`、`ProcessPriorityTokens.cs:23` |
-| 5 | 交接文档称"当前 160 例测试" | 实际 227 例 | `README.md`（`next`）；本文第三部分的验证分级结论不受影响 |
+| 5 | 交接文档称"当前 160 例测试" | `next @ f30b8e9` 的 `README.md` 记 227 例；DS 1 于 2026-12-03 实测 **448 例**（报告称，未入库、未复核，待统一同步） | `README.md`（`next`）；本文第三部分的验证分级结论不受影响 |
 | 6 | 交接文档称 `PlanCoordinator.cs` "约 1900 行" | 实际 3904 行（`eae2b31` 时为 3558 行） | `src/Zentwik.Core/Plans/PlanCoordinator.cs` |
 
 > 仍未闭合、仍按下文处理：日志页缺级别过滤/导出、设置页未暴露采样间隔（`MainViewModel` 采样间隔硬编码 500 ms）、掩码库 CRUD 缺失。这三项在 `next @ f30b8e9` 上确实仍不存在。
